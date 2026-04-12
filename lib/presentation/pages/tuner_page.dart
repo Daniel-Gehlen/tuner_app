@@ -66,43 +66,48 @@ class TunerPage extends StatelessWidget {
                   )),
               const SizedBox(height: 40),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40),
-                child: Obx(() => TunerGauge(
-                      cents: controller.tuning.value.cents,
-                      inTune: controller.tuning.value.inTune,
-                    )),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Obx(() => TunerGauge(
+                        cents: controller.tuning.value.cents,
+                        inTune: controller.tuning.value.inTune,
+                      )),
+                ),
               ),
               const SizedBox(height: 60),
-              Obx(() => ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: 350,
-                      minWidth: 200,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                            onPressed: controller.toggle,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: controller.isListening.value
-                                  ? Colors.redAccent
-                                  : Colors.greenAccent,
-                              foregroundColor: Colors.black,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 20,
+              Obx(() => Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: 350,
+                      ),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                              onPressed: controller.toggle,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: controller.isListening.value
+                                    ? Colors.redAccent
+                                    : Colors.greenAccent,
+                                foregroundColor: Colors.black,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 20,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                              child: Text(
+                                controller.isListening.value ? 'PARAR' : 'AFINAR AGORA',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                  letterSpacing: 1.5,
+                                ),
                               ),
                             ),
-                            child: Text(
-                              controller.isListening.value ? 'PARAR' : 'AFINAR AGORA',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                letterSpacing: 1.5,
-                              ),
-                            ),
-                          ),
+                      ),
                     ),
                   )),
                       const SizedBox(height: 20),
