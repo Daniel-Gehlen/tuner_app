@@ -38,5 +38,8 @@ lib/
 ## 👨‍💻 Autor
 Desenvolvido por Daniel Gehlen (danielgehlentech@gmail.com). Projeto de demonstração de práticas profissionais com Flutter.
 
+## 📖 Documentação
+Para manter a consistência do projeto, consulte o guia de [Nomenclatura e Padrões](NOMENCLATURE.md).
+
 ---
 Desenvolvido com ❤️ para músicos.
