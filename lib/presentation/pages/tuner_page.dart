@@ -25,9 +25,18 @@ class TunerPage extends StatelessWidget {
               ],
             ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 20),
               const Text(
                 'AFINADOR ACÚSTICO',
                 style: TextStyle(
@@ -64,30 +73,44 @@ class TunerPage extends StatelessWidget {
                     )),
               ),
               const SizedBox(height: 60),
-              Obx(() => ElevatedButton(
-                    onPressed: controller.toggle,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: controller.isListening.value
-                          ? Colors.redAccent
-                          : Colors.greenAccent,
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 40,
-                        vertical: 15,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
+              Obx(() => ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: 350,
+                      minWidth: 200,
                     ),
-                    child: Text(
-                      controller.isListening.value ? 'PARAR' : 'AFINAR AGORA',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                            onPressed: controller.toggle,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: controller.isListening.value
+                                  ? Colors.redAccent
+                                  : Colors.greenAccent,
+                              foregroundColor: Colors.black,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 20,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                            ),
+                            child: Text(
+                              controller.isListening.value ? 'PARAR' : 'AFINAR AGORA',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                letterSpacing: 1.5,
+                              ),
+                            ),
+                          ),
                     ),
                   )),
-            ],
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
