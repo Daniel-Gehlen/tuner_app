@@ -7,12 +7,12 @@ class AudioService {
   final AudioRecorder _recorder = AudioRecorder();
   StreamSubscription<Uint8List>? _subscription;
 
-  Future<bool> checkPermission() async {
+  Future<bool> authorize() async {
     final status = await Permission.microphone.request();
     return status.isGranted;
   }
 
-  Future<Stream<Uint8List>?> startStream() async {
+  Future<Stream<Uint8List>?> start() async {
     if (await _recorder.hasPermission()) {
       final stream = await _recorder.startStream(
         const RecordConfig(

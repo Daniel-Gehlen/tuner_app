@@ -28,10 +28,10 @@ class UserDetailPage extends StatelessWidget {
                     const Text('Informações', 
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     const Divider(),
-                    _buildInfoRow('ID', user.id.toString()),
-                    _buildInfoRow('Nome', user.name),
-                    _buildInfoRow('Email', user.email),
-                    _buildInfoRow('Telefone', user.phone),
+                    _row('ID', user.id.toString()),
+                    _row('Nome', user.name),
+                    _row('Email', user.email),
+                    _row('Telefone', user.phone),
                   ],
                 ),
               ),
@@ -42,7 +42,7 @@ class UserDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
+  Widget _row(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(

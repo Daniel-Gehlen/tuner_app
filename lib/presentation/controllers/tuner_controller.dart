@@ -6,16 +6,15 @@ import 'package:tuner_app/domain/entities/tuning_data.dart';
 import 'package:tuner_app/core/utils/note_helper.dart';
 
 class TunerController extends GetxController {
-  final AudioService _audioService = AudioService();
+  final AudioService _audio = AudioService();
   late PitchDetector _pitchDetector;
   
-  final Rx<TuningData> currentTuning = TuningData.empty().obs;
+  final Rx<Tuning> tuning = Tuning.empty().obs;
   final RxBool isListening = false.obs;
   
-  // Audio buffer to accumulate samples
-  final List<int> _audioBuffer = [];
+  final List<int> _buffer = [];
   static const int _requiredSamples = 2048;
-  static const int _requiredBytes = _requiredSamples * 2; // PCM16 uses 2 bytes per sample
+  static const int _requiredBytes = _requiredSamples * 2; 
 
   @override
   void onInit() {
@@ -23,66 +22,55 @@ class TunerController extends GetxController {
     _pitchDetector = PitchDetector(audioSampleRate: 44100.0, bufferSize: _requiredSamples);
   }
 
-  Future<void> toggleListening() async {
+  Future<void> toggle() async {
     if (isListening.value) {
-      await stopListening();
+      await stop();
     } else {
-      await startListening();
+      await start();
     }
   }
 
-  Future<void> startListening() async {
-    final hasPermission = await _audioService.checkPermission();
+  Future<void> start() async {
+    final hasPermission = await _audio.authorize();
     if (!hasPermission) {
       Get.snackbar('Erro', 'Permissão de microfone negada');
       return;
     }
 
-    final stream = await _audioService.startStream();
+    final stream = await _audio.start();
     if (stream != null) {
       isListening.value = true;
-      _audioBuffer.clear(); // Clear buffer on start
+      _buffer.clear(); 
       stream.listen((Uint8List data) {
         _processAudio(data);
       });
     }
   }
 
-  Future<void> stopListening() async {
-    await _audioService.stop();
+  Future<void> stop() async {
+    await _audio.stop();
     isListening.value = false;
-    currentTuning.value = TuningData.empty();
+    tuning.value = Tuning.empty();
   }
 
   void _processAudio(Uint8List data) async {
-    // Accumulate incoming bytes
-    _audioBuffer.addAll(data);
+    _buffer.addAll(data);
 
-    // Process all available full frames
-    while (_audioBuffer.length >= _requiredBytes) {
-      // Extract frame
-      final frameBytes = Uint8List.fromList(_audioBuffer.sublist(0, _requiredBytes));
-      
-      // Slide buffer (keep 50% overlap for smoother detection)
-      _audioBuffer.removeRange(0, _requiredBytes ~/ 2);
+    while (_buffer.length >= _requiredBytes) {
+      final frameBytes = Uint8List.fromList(_buffer.sublist(0, _requiredBytes));
+      _buffer.removeRange(0, _requiredBytes ~/ 2);
 
       final result = await _pitchDetector.getPitchFromIntBuffer(frameBytes);
       
-      if (result.pitched && result.probability > 0.8) { // Added probability check for stability
-        final noteInfo = NoteHelper.getNote(result.pitch);
-        currentTuning.value = TuningData(
-          note: noteInfo['note'],
-          frequency: result.pitch,
-          cents: noteInfo['cents'],
-          inTune: noteInfo['inTune'],
-        );
+      if (result.pitched && result.probability > 0.8) { 
+        tuning.value = NoteHelper.process(result.pitch);
       }
     }
   }
 
   @override
   void onClose() {
-    _audioService.dispose();
+    _audio.dispose();
     super.onClose();
   }
 }

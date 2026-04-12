@@ -1,13 +1,13 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-abstract class NetworkInfo {
+abstract class ConnectivityService {
   Future<bool> get isConnected;
 }
 
-class NetworkInfoImpl implements NetworkInfo {
+class ConnectivityServiceImpl implements ConnectivityService {
   final Connectivity connectivity;
   
-  NetworkInfoImpl(this.connectivity);
+  ConnectivityServiceImpl(this.connectivity);
   
   @override
   Future<bool> get isConnected async {

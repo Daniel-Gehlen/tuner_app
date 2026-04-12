@@ -39,9 +39,9 @@ class TunerPage extends StatelessWidget {
               ),
               const SizedBox(height: 60),
               Obx(() => Text(
-                    controller.currentTuning.value.note,
+                    controller.tuning.value.note,
                     style: TextStyle(
-                      color: controller.currentTuning.value.inTune
+                      color: controller.tuning.value.inTune
                           ? Colors.greenAccent
                           : Colors.white,
                       fontSize: 100,
@@ -49,7 +49,7 @@ class TunerPage extends StatelessWidget {
                     ),
                   )),
               Obx(() => Text(
-                    '${controller.currentTuning.value.frequency.toStringAsFixed(1)} Hz',
+                    '${controller.tuning.value.frequency.toStringAsFixed(1)} Hz',
                     style: const TextStyle(
                       color: Colors.white38,
                       fontSize: 18,
@@ -59,13 +59,13 @@ class TunerPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: Obx(() => TunerGauge(
-                      cents: controller.currentTuning.value.cents,
-                      inTune: controller.currentTuning.value.inTune,
+                      cents: controller.tuning.value.cents,
+                      inTune: controller.tuning.value.inTune,
                     )),
               ),
               const SizedBox(height: 60),
               Obx(() => ElevatedButton(
-                    onPressed: controller.toggleListening,
+                    onPressed: controller.toggle,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: controller.isListening.value
                           ? Colors.redAccent

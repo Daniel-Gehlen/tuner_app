@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:tuner_app/core/network/network_info.dart';
+import 'package:tuner_app/data/services/connectivity_service.dart';
 import 'package:tuner_app/data/datasources/user_remote_datasource.dart';
 import 'package:tuner_app/data/repositories/user_repository_impl.dart';
 import 'package:tuner_app/domain/repositories/user_repository.dart';
@@ -15,8 +15,8 @@ class AppBindings implements Bindings {
     Get.lazyPut(() => Dio());
     Get.lazyPut(() => Connectivity());
     
-    // Core
-    Get.lazyPut<NetworkInfo>(() => NetworkInfoImpl(Get.find()));
+    // Services
+    Get.lazyPut<ConnectivityService>(() => ConnectivityServiceImpl(Get.find()));
     
     // Data sources
     Get.lazyPut<UserRemoteDataSource>(
@@ -27,7 +27,7 @@ class AppBindings implements Bindings {
     Get.lazyPut<UserRepository>(
       () => UserRepositoryImpl(
         remoteDataSource: Get.find(),
-        networkInfo: Get.find(),
+        connectivity: Get.find(),
       ),
     );
     
